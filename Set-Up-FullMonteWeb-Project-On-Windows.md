@@ -8,7 +8,8 @@ To install WSL. Please check [WSL Installation Guide](https://docs.microsoft.com
 Guide for installation and usage of the plugin [here](https://code.visualstudio.com/docs/remote/wsl).
 
 ## 3. Install Python 3.7.4 on WSL
-Follow the steps in [here](https://tecadmin.net/install-python-3-7-on-ubuntu-linuxmint/).
+Follow the steps in [here](https://tecadmin.net/install-python-3-7-on-ubuntu-linuxmint/). \
+Note: the Python version has to be **3.7.4** and pip also has to use **Python3.7.4**.
 
 ## 4.Heroku Postgres
 
@@ -25,7 +26,7 @@ Run the following command to download and install Heroku CLI.
 ```
 curl https://cli-assets.heroku.com/install.sh | sh
 ```
-Run `heroku --version` to check the Heroku CLI is properly installed.
+Run `heroku --version` to check the Heroku CLI is properly installed.\
 To login to Heroku, you need to have a Heroku account. If not, sign up [here](https://signup.heroku.com/dc).
 
 
@@ -57,8 +58,8 @@ fullmontepassword='capstone2020'
 
 ### 5. Login Heroku and connect Heroku with the project
 ```
-Heroku login
-Heroku git:remote -a fullmontesuite
+heroku login
+heroku git:remote -a fullmontesuite
 ```
 This allows us to run "git push heroku master" to deploy.
 
@@ -69,17 +70,24 @@ python manage.py migrate
 python manage.py collectstatic
 heroku local web
 ```
-
-## Some Postgres commands you may need:
-Start the postgres server.
+If everything works properly, you will see the output like this:
 ```
-Sudo pg_ctlcluster 12 main start
+5:02:38 PM web.1 |  [2020-09-14 17:02:38 -0400] [4764] [INFO] Starting gunicorn 20.0.4
+5:02:38 PM web.1 |  [2020-09-14 17:02:38 -0400] [4764] [INFO] Listening at: http://0.0.0.0:5000 (4764)
+5:02:38 PM web.1 |  [2020-09-14 17:02:38 -0400] [4764] [INFO] Using worker: sync
+5:02:38 PM web.1 |  [2020-09-14 17:02:38 -0400] [4767] [INFO] Booting worker with pid: 4767
+```
+You can open browser and go to `localhost:5000` 
+## Some Postgres commands you may need:
+Start the Postgres server.
+```
+sudo pg_ctlcluster 12 main start
 ```
 Go to the database.
 ```
 sudo -u postgres psql postgres
 ```
-Change the password for database "postgres" to "sql" (the default in the project).
+Change the password for the database "postgres" to "sql" (the default in the project).
 ```
 sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'sql';"
 ```
