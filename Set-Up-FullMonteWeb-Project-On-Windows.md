@@ -2,7 +2,8 @@
 
 ## 1. Windows Subsystem for Linux(WSL)
 Since the [Gunicorn](https://docs.gunicorn.org/en/stable/) is not supported in Windows, we have to install the WSL on Windows. 
-To install WSL. Please check [WSL Installation Guide](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+To install WSL. Please check [WSL Installation Guide](https://docs.microsoft.com/en-us/windows/wsl/install-win10). \
+Note: Make sure to also enable Virtualization in the BIOS: [Enabling virtualization on Your Computer](https://2nwiki.2n.cz/pages/viewpage.action?pageId=75202968).
 
 ## 2.Vscode with `Remote-WSL` plugin on Windows
 Guide for installation and usage of the plugin [here](https://code.visualstudio.com/docs/remote/wsl).
@@ -42,6 +43,7 @@ cd FullMonteWeb
 python -m venv venv --prompt Capstone
 source venv/bin/activate
 ```
+Note: If your `python` program command does not already execute python3.7, you can either stick with calling `python3.7` instead, or put an alias in `~/.bashrc`
 
 ### 3. Install the required packages
 ```
@@ -70,6 +72,7 @@ python manage.py migrate
 python manage.py collectstatic
 heroku local web
 ```
+Note: If you encounter a password authentication error while running manage.py, refer to the bottom of this page for how to change the password for the database.
 If everything works properly, you will see the output like this:
 ```
 5:02:38 PM web.1 |  [2020-09-14 17:02:38 -0400] [4764] [INFO] Starting gunicorn 20.0.4
