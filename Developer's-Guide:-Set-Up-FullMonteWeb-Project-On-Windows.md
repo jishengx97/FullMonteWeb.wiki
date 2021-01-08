@@ -72,7 +72,7 @@ python manage.py migrate
 python manage.py collectstatic
 heroku local web
 ```
-Note: If you encounter a password authentication error while running manage.py, refer to the bottom of this page for how to change the password for the database.
+Note: If you encounter a password authentication error while running manage.py, refer to the [Troubleshooting](https://github.com/jishengx97/FullMonteWeb/wiki/Developer's-Guide:-Troubleshooting) page for how to change the password for the database.
 If everything works properly, you will see the output like this:
 ```
 5:02:38 PM web.1 |  [2020-09-14 17:02:38 -0400] [4764] [INFO] Starting gunicorn 20.0.4
