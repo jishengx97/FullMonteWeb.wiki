@@ -18,7 +18,7 @@ Note: the Python version has to be **3.7.4** and pip also has to use **Python3.7
 Follow [Postgres installation on Liunx](https://devcenter.heroku.com/articles/heroku-postgresql#set-up-postgres-on-linux).
 After Postgres installed, run command to start running the local server.
 ```
-sudo pg_ctlcluster 12 main start
+sudo service postgresql start
 ```
 
 
