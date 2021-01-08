@@ -81,16 +81,4 @@ If everything works properly, you will see the output like this:
 5:02:38 PM web.1 |  [2020-09-14 17:02:38 -0400] [4767] [INFO] Booting worker with pid: 4767
 ```
 You can open browser and go to `localhost:5000` 
-## Some Postgres commands you may need:
-Start the Postgres server.
-```
-sudo pg_ctlcluster 12 main start
-```
-Go to the database.
-```
-sudo -u postgres psql postgres
-```
-Change the password for the database "postgres" to "sql" (the default in the project).
-```
-sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'sql';"
-```
+
