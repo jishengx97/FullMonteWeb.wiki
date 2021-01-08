@@ -23,6 +23,7 @@ DROP SCHEMA public CASCADE;
 CREATE SCHEMA public;
 ```
 2. run:
+```
 python manage.py makemigrations
 python manage.py migrate
 ```
