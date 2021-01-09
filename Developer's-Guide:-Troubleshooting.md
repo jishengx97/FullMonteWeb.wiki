@@ -30,17 +30,7 @@ python manage.py migrate
 3. Exit out of DB using ```\q``` and run ```heroku local web``` to try again
 
 ** If you are running the deployed project, follow these instructions: **
-1. Clear the local database schema and create a new one:
-```
-heroku pg:psql
-DROP SCHEMA public CASCADE;
-CREATE SCHEMA public;
-```
-2. Run migration on Heroku server
-```
-heroku run python manage.py migrate
-```
-3. Try out website
+
 
 # #FullMonteWeb Account Errors
 
