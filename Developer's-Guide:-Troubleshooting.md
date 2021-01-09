@@ -14,6 +14,8 @@ sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'sql';"
 
 ## Relation does not exist
 When there are issues with postgres database (django.db.utils.ProgrammingError: relation "<some relation>" does not exist):
+
+** If you are running local host, follow these instructions: **
 1. Clear the local database schema and create a new one:
 ```
 sudo -u postgres psql postgres
@@ -25,7 +27,25 @@ CREATE SCHEMA public;
 python manage.py makemigrations
 python manage.py migrate
 ```
-3. Must create a new account on the website after this is done.
+3. Exit out of DB using ```\q``` and run ```heroku local web``` to try again
+
+** If you are running the deployed project, follow these instructions: **
+1. Clear the local database schema and create a new one:
+```
+heroku pg:psql
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+```
+2. Exit out of DB using ```\q``` and make an empty commit and push to heroku to trigger a new build
+```
+git commit --allow-empty -m "Trigger Heroku deploy after removing relation"
+git push heroku master
+```
+3. Try out website
+4. Delete the empty commit
+```
+git reset --hard origin/master
+```
 
 # #FullMonteWeb Account Errors
 
