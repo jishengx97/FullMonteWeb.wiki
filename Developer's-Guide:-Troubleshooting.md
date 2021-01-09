@@ -36,16 +36,11 @@ heroku pg:psql
 DROP SCHEMA public CASCADE;
 CREATE SCHEMA public;
 ```
-2. Exit out of DB using ```\q``` and make an empty commit and push to heroku to trigger a new build
+2. Run migration on Heroku server
 ```
-git commit --allow-empty -m "Trigger Heroku deploy after removing relation"
-git push heroku master
+heroku run python manage.py migrate
 ```
 3. Try out website
-4. Delete the empty commit
-```
-git reset --hard origin/master
-```
 
 # #FullMonteWeb Account Errors
 
