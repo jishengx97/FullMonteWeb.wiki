@@ -35,3 +35,5 @@ python manage.py migrate
 2. go to https://www.google.com/settings/security/lesssecureapps
 3. turn on the "Allow less secure apps" button
 4. try signing up for an account again
+5. If still doesn't work, go to https://accounts.google.com/DisplayUnlockCaptcha and click "Allow"
+6. try signing up for an account again
