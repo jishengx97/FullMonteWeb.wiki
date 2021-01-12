@@ -12,6 +12,44 @@ heroku login
 heroku local web
 ```
 
+## When there is model addition or deletion from models.py
+1. Go to your working director, activate virtual environment, and sign in to Heroku
+```
+cd FullMonteWeb
+source venv/bin/activate
+heroku login
+```
+2. go to your local Postgres SQL database and delete profiles_roadmapprofile
+```
+sudo -u postgres psql postgres
+DROP TABLE django_migrations CASCADE;
+\q
+```
+3. make migrations (make sure to include the ```--fake``` tag)
+```
+python manage.py makemigrations
+python manage.py migrate --fake
+```
+4. launch and go to ```localhost:500``` on your browser
+```
+heroku local web
+```
+
+
+# #Deploy to Heroku
+
+## When there is no model addition or deletion from models.py
+1. Go to your working director, activate virtual environment, and sign in to Heroku
+```
+cd FullMonteWeb
+source venv/bin/activate
+heroku login
+```
+2. launch and go to ```localhost:500``` on your browser
+```
+heroku local web
+```
+
 ## When there is model additions or deletions from models.py
 1. Go to your working director, activate virtual environment, and sign in to Heroku
 ```
@@ -22,13 +60,13 @@ heroku login
 2. go to your local Postgres SQL database and delete profiles_roadmapprofile
 ```
 sudo -u postgres psql postgres
-DROP TABLE profiles_roadmapprofile;
+DROP TABLE django_migrations CASCADE;
 \q
 ```
-3. make migrations
+3. make migrations (make sure to include the ```--fake``` tag)
 ```
 python manage.py makemigrations
-python manage.py migrate
+python manage.py migrate --fake
 ```
 4. launch and go to ```localhost:500``` on your browser
 ```
