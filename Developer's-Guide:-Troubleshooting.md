@@ -12,20 +12,8 @@ Change the password for the database "postgres" to "sql" (the default in the pro
 sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'sql';"
 ```
 
-## Relation does not exist
-When there are issues with postgres database (django.db.utils.ProgrammingError: relation "<some relation>" does not exist):
-1. Clear the local database schema and create a new one:
-```
-sudo -u postgres psql postgres
-DROP SCHEMA public CASCADE;
-CREATE SCHEMA public;
-```
-2. Make Migrations:
-```
-python manage.py makemigrations
-python manage.py migrate
-```
-3. Exit out of DB using ```\q```
+## Programming Error: Relation does not exist
+When there are issues with postgres database ```django.db.utils.ProgrammingError: relation "<some relation>" does not exist```, make sure you properly follow the steps in [Deploy Website](https://github.com/jishengx97/FullMonteWeb/wiki/Developer's-Guide:-Deploy-Website)
 
 
 # #FullMonteWeb Account Errors
