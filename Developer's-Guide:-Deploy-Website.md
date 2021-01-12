@@ -45,11 +45,13 @@ cd FullMonteWeb
 source venv/bin/activate
 heroku login
 ```
-2. launch and go to ```localhost:500``` on your browser
+2. make sure you have committed, pushed, and merged all your changes to the ```master``` branch
 ```
-heroku local web
+git checkout master
+git fetch
+git pull
+git push heroku master
 ```
-
 ## When there is model additions or deletions from models.py
 1. Go to your working director, activate virtual environment, and sign in to Heroku
 ```
@@ -57,18 +59,16 @@ cd FullMonteWeb
 source venv/bin/activate
 heroku login
 ```
-2. go to your local Postgres SQL database and delete profiles_roadmapprofile
+2. go to your local Postgres SQL database and delete django_migrations table
 ```
-sudo -u postgres psql postgres
+heroku pg:psql
 DROP TABLE django_migrations CASCADE;
 \q
 ```
-3. make migrations (make sure to include the ```--fake``` tag)
+3. make sure you have committed, pushed, and merged all your changes to the ```master``` branch
 ```
-python manage.py makemigrations
-python manage.py migrate --fake
-```
-4. launch and go to ```localhost:500``` on your browser
-```
-heroku local web
+git checkout master
+git fetch
+git pull
+git push heroku master
 ```
