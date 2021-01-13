@@ -20,7 +20,7 @@ git merge master
 python manage.py migrate
 ```
 5. delete all files in application/migrations/
-6. make migrations (you will end up with 0001_initial)
+6. make migrations (you will end up with 0001_initial.py)
 ```
 python manage.py makemigrations
 ```
@@ -29,7 +29,7 @@ python manage.py makemigrations
 heroku local web
 ```
 8. commit all changes, push, and merge into master
-9. if you made changes in models.py, you have to make migrations again without deleting 0001_initial, this will generate some new migration files
+9. if you made changes in models.py, you have to make migrations again without deleting 0001_initial.py, this will generate some new migration files
 ```
 python manage.py makemigrations
 ```
@@ -54,6 +54,7 @@ heroku pg:psql
 
 3. try to match the entries in the 0001_inital migration file with the database you are migrating into, and move all other entries into a separate migration file that has the following format:
 ```
+// 0002_some_name.py
 import application.storage_backends
 from django.conf import settings
 from django.db import migrations, models
