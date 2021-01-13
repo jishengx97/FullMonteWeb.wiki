@@ -36,7 +36,7 @@ python manage.py makemigrations
 10. check in the migration files, push, and merge into master
 11. switch to master branch and run the following:
 ```
-heroku local web
+git push heroku master
 ```
 
 ## Notes: if the database is ever messed up, you can compare the remote database against your local data base
