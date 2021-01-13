@@ -1,74 +1,78 @@
-# #Test local changes
+# #synch PostgresSQL database with remote
 
-## When there is no model additions or deletions from models.py
-1. Go to your working director, activate virtual environment, and sign in to Heroku
+1. Go to your working directory, activate virtual environment, and sign in to Heroku
 ```
 cd FullMonteWeb
 source venv/bin/activate
 heroku login
 ```
-2. launch and go to ```localhost:500``` on your browser
+2. on your master branch, get the latest
 ```
-heroku local web
+git fetch
+git pull
 ```
-
-## When there is model addition or deletion from models.py
-1. Go to your working director, activate virtual environment, and sign in to Heroku
+3. switch to your working branch and merge with master
 ```
-cd FullMonteWeb
-source venv/bin/activate
-heroku login
+git merge master
 ```
-2. go to your local Postgres SQL database and delete profiles_roadmapprofile
+4. migrate remote database into your own database
 ```
-sudo -u postgres psql postgres
-DROP TABLE django_migrations CASCADE;
-\q
+python manage.py migrate
 ```
-3. make migrations (make sure to include the ```--fake``` tag)
+5. delete all files in application/migrations/
+6. make migrations (you will end up with 0001_initial)
 ```
 python manage.py makemigrations
-python manage.py migrate --fake
 ```
-4. launch and go to ```localhost:500``` on your browser
+7. make your local changes, when you want to test out local changes, run the following then go to ```localhost:500``` on your browser
+```
+heroku local web
+```
+8. commit all changes, push, and merge into master
+9. if you made changes in models.py, you have to make migrations again without deleting 0001_initial, this will generate some new migration files
+```
+python manage.py makemigrations
+```
+10. check in the migration files, push, and merge into master
+11. switch to master branch and run the following:
 ```
 heroku local web
 ```
 
+## Notes: if the database is ever messed up, you can compare the remote database against your local data base
+1. check local database (```\q``` to exit)
+```
+sudo -u postgres psql postgres
+\d
+```
 
-# #Deploy to Heroku
-
-## When there is no model addition or deletion from models.py
-1. Go to your working director, activate virtual environment, and sign in to Heroku
-```
-cd FullMonteWeb
-source venv/bin/activate
-heroku login
-```
-2. make sure you have committed, pushed, and merged all your changes to the ```master``` branch
-```
-git checkout master
-git fetch
-git pull
-git push heroku master
-```
-## When there is model additions or deletions from models.py
-1. Go to your working director, activate virtual environment, and sign in to Heroku
-```
-cd FullMonteWeb
-source venv/bin/activate
-heroku login
-```
-2. go to your local Postgres SQL database and delete django_migrations table
+2. check remote database (```\q``` to exit)
 ```
 heroku pg:psql
-DROP TABLE django_migrations CASCADE;
-\q
+\d
 ```
-3. make sure you have committed, pushed, and merged all your changes to the ```master``` branch
+
+3. try to match the entries in the 0001_inital migration file with the database you are migrating into, and move all other entries into a separate migration file that has the following format:
 ```
-git checkout master
-git fetch
-git pull
-git push heroku master
+import application.storage_backends
+from django.conf import settings
+from django.db import migrations, models
+import django.db.models.deletion
+
+
+class Migration(migrations.Migration):
+
+    dependencies = [
+        migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+        ('application', '0001_initial'),
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            // your new model
+        ),
+        migrations.CreateModel(
+            // your new model
+        ),
+    ]
 ```
