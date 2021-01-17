@@ -11,30 +11,24 @@ heroku login
 git fetch
 git pull
 ```
-3. switch to your working branch and merge with master
+3. switch to your working branch and merge with master (resolve any conflicts)
 ```
 git merge master
 ```
-4. migrate remote database into your own database
+4. migrate remote database into your own database (this script uses migration files to modify your local database based on the changes made to the remote database)
 ```
 python manage.py migrate
 ```
-5. delete all files in application/migrations/
-6. make migrations (you will end up with 0001_initial.py)
-```
-python manage.py makemigrations
-```
-7. make your local changes, when you want to test out local changes, run the following then go to ```localhost:500``` on your browser
+5. make your local changes, when you want to test out local changes, run the following then go to ```localhost:500``` on your browser
 ```
 heroku local web
 ```
-8. commit all changes, push, and merge into master
-9. if you made changes in models.py, you have to make migrations again without deleting 0001_initial.py, this will generate some new migration files
+6. once done with all your changes, make migrations (this will create new migration files that tells the remote server how to modify the remote database if your changes caused a database change)
 ```
 python manage.py makemigrations
 ```
-10. check in the migration files, push, and merge into master
-11. switch to master branch and run the following:
+7. commit all changes, including all migration files. Then push and merge into master
+8. switch to master branch and run the following:
 ```
 git push heroku master
 ```
