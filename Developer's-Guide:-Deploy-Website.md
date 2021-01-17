@@ -26,7 +26,7 @@ heroku local web
 python manage.py makemigrations
 python manage.py migrate
 ```
-(makemigrations will create new migration files that tell the database how it needs to be modified)
+(makemigrations will create new migration files that tell the database how it needs to be modified) \
 6. once done with all your changes, run make migrations one last time just to be sure
 ```
 python manage.py makemigrations
