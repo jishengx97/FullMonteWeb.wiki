@@ -1,5 +1,3 @@
-# #synch PostgresSQL database with remote
-
 1. Go to your working directory, activate virtual environment, and sign in to Heroku
 ```
 cd FullMonteWeb
@@ -11,7 +9,7 @@ heroku login
 git fetch
 git pull
 ```
-3. switch to your working branch and merge with master (resolve any conflicts)
+3. switch to your working branch and merge with master (and resolve any conflicts)
 ```
 git merge master
 ```
@@ -19,7 +17,7 @@ git merge master
 ```
 python manage.py migrate
 ```
-5. make your local changes, when you want to test out local changes, run the following then go to ```localhost:500``` on your browser
+5. make your local changes, when you want to test out local changes, run the following then go to ```localhost:5000``` on your browser
 ```
 heroku local web
 ```
