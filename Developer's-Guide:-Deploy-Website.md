@@ -21,7 +21,7 @@ python manage.py migrate
 ```
 heroku local web
 ```
-Note: If you ever make changes in models.py, it means that you would need to modify your local database (add/delete tables or attributes) for your code to work, so you need to run the following before running ```heroku local web```
+**Note: **If you ever make changes in models.py, it means that you would need to modify your local database (add/delete tables or attributes) for your code to work, so you need to run the following before running ```heroku local web```
 ```
 python manage.py makemigrations
 python manage.py migrate
