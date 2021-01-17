@@ -21,7 +21,13 @@ python manage.py migrate
 ```
 heroku local web
 ```
-6. once done with all your changes, make migrations (this will create new migration files that tells the remote server how to modify the remote database if your changes caused a database change)
+Note: If you ever make changes in models.py, it means that you would need to modify your local database (add/delete tables or attributes) for your code to work, so you need to run the following before running ```heroku local web```
+```
+python manage.py makemigrations
+python manage.py migrate
+```
+(makemigrations will create new migration files that tell the database how it needs to be modified)
+6. once done with all your changes, run make migrations one last time just to be sure
 ```
 python manage.py makemigrations
 ```
