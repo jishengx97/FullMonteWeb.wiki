@@ -53,7 +53,7 @@ pip install -r requirements.txt
 ### 4. Create `.env` file and add the following lines in it.
 ```
 SECRET_KEY='#hn!b@)0r(dl49hko$2+7m%#lalw86)eluve-900m2wo=$0=!5'
-AWS_SECRET_ACCESS_KEY='1y69ajjgxd30zdcnnrIu9+Vd9eEdwbn9x6XME0HE'
+AWS_SECRET_ACCESS_KEY=<your AWS secret access key>
 fullmonteuser='fullmontesuite@gmail.com'
 fullmontepassword='capstone2020' 
 ```
